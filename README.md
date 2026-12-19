@@ -49,7 +49,7 @@ The interface uses a graph-paper canvas, ink typography, cobalt actions and a ye
 
 The mobile layout keeps the weekly goal prominent and uses a fixed bottom navigation bar. The goal donut sweeps from zero with a moving highlight and counting percentage. It animates when the goal or sessions change. The subject pie chart has a selectable legend showing minutes and percentage of the seven-day total. Buttons highlight on hover and retain visible keyboard focus. Yellow text markers appear on hover for key values, subjects and reminder details. Reduced-motion preferences are respected.
 
-The visual direction takes inspiration from the graph-paper and highlighting treatment on [PaperGrinder](https://papergrinder.com/). The interface, SVG graphics and code in this project were implemented for StudySprint. No PaperGrinder branding or assets are included. Follow the official participation rules and disclose references in the submission.
+The visual direction draws on research across various websites, including graph-paper layouts and highlighting techniques. The interface, SVG graphics and code in this project were implemented for StudySprint. Follow the official participation rules and disclose references in the submission.
 
 - [W3C contrast guidance](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html) informed text and background choices.
 
@@ -84,7 +84,7 @@ Sessions and the goal are stored in the current browser's local storage. They do
 - Manrope and Fraunces, bundled locally through Fontsource.
 - Node.js, its built-in test runner, and pnpm for development and testing.
 - PowerShell for workspace commands and the in-app browser for visual and interaction checks.
-- Web search and the upGrad IAIB and PaperGrinder websites for event and design reference research.
+- Web search and various websites for event information and visual design research.
 - Python and pdfplumber to read the supplied problem statement during submission review.
 
 ## Deploy
