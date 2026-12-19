@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {STORAGE_KEY, MAX_WEEKLY_GOAL, MAX_SESSION_MINUTES, STUDY_TOPICS, validGoal, localDate, shiftDate, validateEntry, normalizeSession, metrics, studyStreak, filterHistory, demoSessions, readState, writeState, formatNumber} from './planner.js';
+import {STORAGE_KEY, MAX_WEEKLY_GOAL, MAX_SESSION_MINUTES, validGoal, localDate, shiftDate, validateEntry, normalizeSession, metrics, studyStreak, filterHistory, demoSessions, readState, writeState, formatNumber} from './planner.js';
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-500.css';
 import '@fontsource/manrope/latin-600.css';
@@ -10,6 +10,7 @@ import '@fontsource/fraunces/latin-400-italic.css';
 import '@fontsource/fraunces/latin-500.css';
 import GoalDonut from './GoalDonut.jsx';
 import SubjectChart from './SubjectChart.jsx';
+import SubjectPicker from './SubjectPicker.jsx';
 import './style.css';
 
 const paths = {
@@ -140,10 +141,7 @@ function SessionForm({session,sessions,onSave,onClose}) {
   return <form onSubmit={submit} noValidate className="form">
     <label>Session date<input type="date" value={form.date} min={session?.date<shiftDate(localDate(),-6)?session.date:shiftDate(localDate(),-6)} max={localDate()} onChange={e=>change('date',e.target.value)} aria-invalid={!!errors.date}/></label>
     {errors.date && <small className="error">{errors.date}</small>}
-    <label>Subject or topic<input list="study-topics" value={form.subject} maxLength="60" placeholder="e.g. Algebra" onChange={e=>change('subject',e.target.value)} aria-invalid={!!errors.subject}/></label>
-    <datalist id="study-topics">{STUDY_TOPICS.map(topic=><option key={topic} value={topic}/>)}</datalist>
-    <small className="muted">Choose a listed subject or topic. You can combine them, such as Maths · Algebra.</small>
-    {errors.subject && <small className="error">{errors.subject}</small>}
+    <SubjectPicker value={form.subject} onChange={v=>change('subject',v)} sessions={sessions} error={errors.subject}/>
     <label>Minutes studied<input type="number" min="1" max={MAX_SESSION_MINUTES} step="1" placeholder="e.g. 45" value={form.minutes} onChange={e=>change('minutes',e.target.value)} aria-invalid={!!errors.minutes}/></label>
     <small className="muted">Up to 10 hours per session and 24 hours per day.</small>
     {errors.minutes && <small className="error">{errors.minutes}</small>}

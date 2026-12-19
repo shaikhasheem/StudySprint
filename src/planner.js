@@ -14,8 +14,21 @@ export const STUDY_TOPICS = [
 const topicKey=s=>String(s??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
 const topicKeys=new Set(STUDY_TOPICS.map(topicKey));
 export function validTopic(value) {
-  const parts=String(value??'').split(/\s*[·:/|]\s*|\s+-\s+/);
-  return parts.length>0 && parts.length<=3 && parts.every(part=>topicKeys.has(topicKey(part)));
+  const text=String(value??'').normalize('NFKC').trim();
+  if(!text || text.length>60) return false;
+  const parts=text.split(/\s*[·:/|]\s*|\s+-\s+/);
+  return parts.length<=3 && parts.every(part=>{
+    if(topicKeys.has(topicKey(part))) return true;
+    if(!part || !/^[\p{L}\p{M}\p{N}\s+.#&'’()\-]+$/u.test(part) || !/\p{L}/u.test(part)) return false;
+    const words=part.match(/[\p{L}\p{M}]+/gu) || [];
+    return words.every(word=>{
+      if(/[^\x00-\x7F]/.test(word)) return true;
+      if(/^[A-Z]{1,5}$/.test(word)) return true;
+      const lower=word.toLowerCase();
+      return lower.length>=2 && /[aeiouy]/.test(lower) && !/(.)\1{3}/.test(lower) &&
+        (!/[bcdfghjklmnpqrstvwxz]{5}/.test(lower) || /ngths$/.test(lower));
+    });
+  });
 }
 export function validGoal(value) {
   const n = Number(value);
@@ -59,7 +72,7 @@ export function validateEntry(s, sessions=[], today=localDate(), original=null) 
   if(!errors.date && s.date<shiftDate(today,-6) && s.date!==original?.date)
     errors.date='Choose today or one of the previous 6 days.';
   if(!errors.subject && !validTopic(s.subject) && topicKey(s.subject)!==topicKey(original?.subject))
-    errors.subject='Choose a listed subject or topic, such as Physics or Algebra.';
+    errors.subject='Enter a recognizable subject or topic, such as Algebra or World Religions.';
   if(Number(s.minutes)>MAX_SESSION_MINUTES)
     errors.minutes='A session can be at most 600 minutes (10 hours).';
   if(!errors.date && !errors.minutes) {

@@ -132,6 +132,17 @@ dialog::backdrop{background:#20211f55}
 .modal-head{margin-bottom:15px}
 dialog p{margin-bottom:14px}
 .form{display:grid;gap:12px}
+.subject-picker{display:grid;gap:5px;min-width:0}
+.subject-input{position:relative}
+.subject-input input{padding-right:44px}
+.subject-toggle{position:absolute;right:2px;top:2px;bottom:2px;width:40px;border-radius:4px;color:var(--blue-dark);font-size:22px;line-height:1}
+.subject-options{max-height:160px;overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #aaa99f;border-radius:4px;touch-action:pan-y}
+.subject-options [role=option],.subject-no-results{padding:10px 12px;min-height:42px;font-size:14px;overflow-wrap:anywhere}
+.subject-options [role=option]{cursor:pointer;border-bottom:1px solid var(--line)}
+.subject-options [role=option]:last-child{border-bottom:0}
+.subject-options [data-active=true],.subject-options [role=option]:hover{background:#e8e9f8;color:var(--blue-dark)}
+.subject-no-results{color:var(--muted)}
+dialog{max-height:calc(100dvh - 28px);overflow-y:auto}
 fieldset{border:0;padding:0;margin:0}
 legend{font-weight:700;font-size:13px;margin-bottom:6px}
 fieldset small{color:var(--muted)}
