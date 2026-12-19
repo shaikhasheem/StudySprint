@@ -29,7 +29,7 @@ The production files are in `dist/`. This project was developed with pnpm as wel
 - See date-based revision reminders and the remaining goal time.
 - Get a transparent, rule-based study suggestion and use a focus timer.
 - Track the current and best study streak across consecutive local calendar days.
-- Log sessions from today or the previous six days, with a 10-hour session limit and a 24-hour daily total limit. Choose a recognized subject or topic from the suggestions, or combine recognized terms such as Maths · Algebra.
+- Log sessions from today or the previous six days, with a 10-hour session limit and a 24-hour daily total limit. Choose a suggested subject or type a custom topic, including combinations such as Maths · Algebra.
 - Explore fictional demo data. A new browser starts with labeled demo sessions. Manage demo data from the header or Settings. Removing demo records leaves other records intact.
 - Use the dashboard on desktop or mobile without an account.
 
@@ -59,7 +59,7 @@ The seven-day window includes today and the previous six local calendar dates. T
 
 Weekly goals must be greater than zero and at most 70 hours. Previously saved goals above 70 are displayed at the new maximum with a warning.
 
-New sessions use the same seven-day window. Existing older records remain visible and can be corrected without changing their original date. The daily limit includes every subject and excludes the record being edited. Subject validation uses a curated list of school subjects and topics. Previously saved subject names can be retained when editing. The current streak counts consecutive study dates ending today or yesterday. The best streak uses all saved dates.
+New sessions use the same seven-day window. Existing older records remain visible and can be corrected without changing their original date. The daily limit includes every subject and excludes the record being edited. The subject picker offers suggestions and accepts custom names. Basic text checks reject obvious random strings, but cannot determine the meaning of every name. Previously saved subject names can be retained when editing. The current streak counts consecutive study dates ending today or yesterday. The best streak uses all saved dates.
 
 The coach ranks subjects by recent average confidence, treating subjects without a session in the seven-day window as needing review. It breaks ties by inactivity and then name. It suggests up to 25 minutes, limited by remaining goal time, or 15 minutes after the goal is met. The coach uses local rules and does not call an AI model.
 
