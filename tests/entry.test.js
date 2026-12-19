@@ -13,8 +13,9 @@ test('new entries are limited to today and the previous six calendar days',()=>{
   assert.deepEqual(validateEntry(legacy,[legacy],today,legacy),{});
 });
 
-test('subjects and topics must be recognized',()=>{
+test('subjects and topics support custom names and reject obvious random text',()=>{
   for(const name of ['Algebra','Physics','Maths · Algebra','Computer Science - Python','C++']) assert.ok(validTopic(name));
+  for(const name of ['World Religions','Media Studies','Astronomy','C#','AI Ethics','हिन्दी']) assert.ok(validTopic(name),name);
   for(const name of ['sdkjfhiu','djjdsfui','Algebra · djjdsfui','']) assert.equal(validTopic(name),false);
   assert.ok(validateEntry(entry({subject:'sdkjfhiu'}),[],today).subject);
 });
