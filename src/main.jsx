@@ -11,6 +11,7 @@ import '@fontsource/fraunces/latin-500.css';
 import GoalDonut from './GoalDonut.jsx';
 import SubjectChart from './SubjectChart.jsx';
 import SubjectPicker from './SubjectPicker.jsx';
+import Timer from './FocusTimer.jsx';
 import './style.css';
 
 const paths = {
@@ -36,25 +37,6 @@ function Icon({name,size=20}) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>;
 }
 
-function Timer({onClose,subject,duration=25}) {
-  const [seconds,setSeconds]=useState(duration*60),[running,setRunning]=useState(false);
-  const deadline=useRef(0);
-  useEffect(()=>{
-    if(!running) return;
-    const id=setInterval(()=>{
-      const left=Math.max(0,Math.ceil((deadline.current-Date.now())/1000));
-      setSeconds(left); if(!left) setRunning(false);
-    },250);
-    return ()=>clearInterval(id);
-  },[running]);
-  const toggle=()=>{if(running){setRunning(false);}else{const n=seconds||duration*60;setSeconds(n);deadline.current=Date.now()+n*1000;setRunning(true);}};
-  return <div className="timer"><p className="muted">{subject?'Focus on '+subject:'A 25-minute focus session'}</p>
-    <div className="timer-time">{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</div>
-    <p>{seconds===0?'Focus session complete. Log it when you are ready.':'Keep this tab open while the timer runs.'}</p>
-    <div className="actions"><button className="secondary" onClick={()=>{setRunning(false);setSeconds(duration*60);}}>Reset</button><button className="primary" onClick={toggle}>{running?'Pause':seconds===duration*60?'Start':'Resume'}</button></div>
-    <button className="text-btn" onClick={onClose}>Close timer</button>
-  </div>;
-}
 function App() {
   const [loaded]=useState(initial);
   const [state,setState]=useState(loaded.state);
@@ -64,6 +46,7 @@ function App() {
   const [toast,setToast]=useState('');
   const [today,setToday]=useState(localDate());
   const toastTimer=useRef(null);
+  const timerRef=useRef(null);
   useEffect(()=>{
     try {if(!localStorage.getItem(STORAGE_KEY)) writeState(localStorage,loaded.state);}catch{}
     const id=setInterval(()=>setToday(localDate()),30000);
@@ -109,13 +92,13 @@ function App() {
         <section className="card settings-card"><h2>Fictional demo data</h2><p className="muted">Load sample sessions or remove only the demo records.</p><button className="secondary" onClick={()=>setModal({type:'demo'})}>Manage demo data</button></section>
       </>}
     </main>
-    {modal?.type==='session'&&<Modal title={modal.session?'Edit session':'Log a study session'} onClose={close}><SessionForm session={modal.session} sessions={state.sessions} onSave={saveSession} onClose={close}/></Modal>}
+    {modal?.type==='session'&&<Modal title={modal.session?'Edit session':'Log a study session'} onClose={close}><SessionForm session={modal.session} draft={modal.draft} sessions={state.sessions} onSave={saveSession} onClose={close}/></Modal>}
     {modal?.type==='goal'&&<Modal title="Set weekly goal" onClose={close}><GoalForm goal={state.goal} onClose={close} onSave={goal=>{commit({...state,goal});close();notify('Weekly goal updated');}}/></Modal>}
     {modal?.type==='delete'&&<Modal title="Delete this session?" onClose={close}><p>Remove the {modal.session.subject} session from {modal.session.date}?</p><div className="actions"><button className="secondary" onClick={close}>Cancel</button><button className="delete-btn" onClick={()=>{commit({...state,sessions:state.sessions.filter(s=>s.id!==modal.session.id)});close();notify('Session deleted');}}>Delete session</button></div></Modal>}
     {modal?.type==='demo'&&<Modal title="Manage demo data" onClose={close}><p>Load fictional sessions to explore the dashboard. Loading replaces only existing demo sessions.</p><div className="actions">
       {state.sessions.some(s=>s.demo)&&<button className="secondary" onClick={()=>{commit({...state,sessions:state.sessions.filter(s=>!s.demo)});close();notify('Demo sessions removed');}}>Remove demo</button>}
       <button className="primary" onClick={loadDemo}>Load demo data</button></div></Modal>}
-    {modal?.type==='timer'&&<Modal title="Focus timer" onClose={close}><Timer subject={m.coach?.subject} duration={m.coach?.duration||25} onClose={close}/></Modal>}
+    {modal?.type==='timer'&&<Modal title="Focus timer" onClose={()=>timerRef.current?timerRef.current.requestClose():close()}><Timer timerRef={timerRef} sessions={state.sessions} subject={m.coach?.subject} duration={m.coach?.duration||25} onClose={close} onSave={saveSession} onReview={draft=>setModal({type:'session',draft})}/></Modal>}
     {toast&&<div className="toast" role="status"><Icon name="check" size={17}/> {toast}</div>}
   </div>;
 }
@@ -129,12 +112,12 @@ const initial = () => {
 function Modal({title,onClose,children}) {
   const ref = useRef(null);
   useEffect(() => { const d=ref.current; d.showModal(); return () => d.close(); },[]);
-  return <dialog ref={ref} aria-label={title} onCancel={onClose} onClick={e=>{if(e.target===ref.current) onClose();}}>
+  return <dialog ref={ref} aria-label={title} onCancel={e=>{e.preventDefault();onClose();}} onClick={e=>{if(e.target===ref.current) onClose();}}>
     <div className="modal-head"><h2>{title}</h2><button className="icon-btn" onClick={onClose} aria-label="Close dialog"><Icon name="close"/></button></div>{children}
   </dialog>;
 }
-function SessionForm({session,sessions,onSave,onClose}) {
-  const [form,setForm]=useState(session || {date:localDate(),subject:'',minutes:'',confidence:3});
+function SessionForm({session,draft,sessions,onSave,onClose}) {
+  const [form,setForm]=useState(session || draft || {date:localDate(),subject:'',minutes:'',confidence:3});
   const [errors,setErrors]=useState({});
   const change=(k,v)=>setForm(f=>({...f,[k]:v}));
   const submit=e=>{e.preventDefault(); const errs=validateEntry(form,sessions,localDate(),session); setErrors(errs); if(!Object.keys(errs).length) onSave(normalizeSession(form));};

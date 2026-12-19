@@ -151,6 +151,10 @@ fieldset small{color:var(--muted)}
 .actions{justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
 .delete-btn{background:#a3342e;color:white}
 .timer{text-align:center}
+.focus-timer{display:grid;gap:10px}
+.focus-timer .subject-picker,.focus-timer fieldset{text-align:left}
+.focus-timer .rating{justify-content:center}
+.focus-timer .actions{justify-content:center}
 .timer-time{font-size:58px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-3px}
 .timer .actions{justify-content:center}
 .toast{position:fixed;right:16px;bottom:16px;background:var(--ink);color:white;padding:10px 15px;display:flex;align-items:center;gap:8px;z-index:5;border-radius:4px}

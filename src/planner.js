@@ -1,6 +1,13 @@
 export const MAX_WEEKLY_GOAL = 70;
 export const MAX_SESSION_MINUTES = 600;
 export const MAX_DAILY_MINUTES = 1440;
+// Focus time is rounded up to the next whole minute for the session log.
+export function focusElapsed(accumulated, startedAt, now, durationMs) {
+  return Math.min(durationMs, Math.max(0, accumulated + (startedAt === null ? 0 : Math.max(0, now-startedAt))));
+}
+export function focusMinutes(elapsedMs) {
+  return elapsedMs > 0 ? Math.ceil(elapsedMs/60000) : 0;
+}
 export const STUDY_TOPICS = [
   'Mathematics','Maths','Math','Physics','Chemistry','Biology','Science','English','Hindi','History','Geography','Economics','Computer Science','Computer Studies','Social Studies','Civics','Political Science','Psychology','Sociology','Literature','Art','Music','Business Studies','Accountancy','Statistics','Environmental Science','Computer Programming','Physical Education','Sanskrit','French','Spanish','German','Marathi','Tamil','Telugu','Bengali','Urdu','Philosophy','Commerce','General Knowledge',
   'Algebra','Arithmetic','Geometry','Trigonometry','Calculus','Number Theory','Probability','Linear Algebra','Differential Equations','Matrices','Vectors','Fractions','Decimals','Percentages','Polynomials','Quadratic Equations','Linear Equations','Coordinate Geometry','Mensuration','Integers','Sets','Functions','Limits','Derivatives','Integration','Sequences and Series','Statistics and Probability',
