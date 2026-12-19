@@ -67,7 +67,7 @@ The coach ranks subjects by recent average confidence, treating subjects without
 
 The Node tests cover date validation, seven-day boundaries, session and daily limits, subject validation, streaks, aggregation, edits and deletions, goal completion, ties, reminders, filtering, demo data, storage failures and the 70-hour goal limit. Run `npm test` and `npm run build` to verify the current version. Browser checks covered adding, editing and deleting a test session, validation, search, subject and date filtering, clearing filters, persistence after reload, goal limits, timer controls, keyboard submission and navigation. Phone and tablet layouts were reviewed at 320, 375 and 768 pixels. Browser testing used an isolated local preview.
 
-The submission-folder review on 19 December 2026 passed all 15 automated tests and the production build. The public deployment and private-window check remain pending.
+The updated project passed all 17 automated tests and the production build on 19 December 2026. The focus timer was checked for early stopping and automatic completion in a local browser preview.
 
 The updated donut was also checked after refresh. Adding a 60-minute test session changed progress from 60% to 70% and persisted after reload. Changing the goal to 12 hours also persisted, with 7 of 12 hours shown after reload. Screenshots use fictional test data.
 
@@ -91,7 +91,7 @@ Sessions and the goal are stored in the current browser's local storage. They do
 
 On a static host such as Vercel or Netlify, import the repository, use `npm run build` as the build command and `dist` as the output directory. No environment variables or server are required. Test the deployed URL in a private browser window before submitting it.
 
-The included `vercel.json` configures Vite, `npm install`, `npm run build` and the `dist` output directory. Import this repository into Vercel and deploy. See [the release checklist](RELEASE-CHECKLIST.md) and [video script](VIDEO-SCRIPT.md) for submission preparation.
+The included `vercel.json` configures Vite, `npm install`, `npm run build` and the `dist` output directory. Import this repository into Vercel and deploy.
 
 The [official IAIB page](https://sot.upgrad.com/events/iaib) describes the screening format. Follow the participant portal’s official Screening Round Guidelines & Rules of Participation if they differ from the supplied problem statement.
 
@@ -107,21 +107,4 @@ The [official IAIB page](https://sot.upgrad.com/events/iaib) describes the scree
 | No secrets in repository | The app needs no credentials or API keys |
 | Rolling week | Today and the previous six local calendar days |
 
-## Submission checklist
-
-- [x] F1 Session form and validation
-- [x] F2 Persistent newest-first history
-- [x] F3 Edit and delete with immediate recalculation
-- [x] F4 Search, subject and date filters
-- [x] F5 Editable goal and four dashboard metrics
-- [x] F6 Dynamic goal and date-based reminders
-- [x] Responsive layout, local storage and no login
-- [x] Fictional demo data and rule-based coach
-- [x] Automated tests and production build
-- [x] README, tools and screenshots
-- [ ] Publish a public GitHub repository
-- [ ] Deploy and verify the live URL
-- [ ] Record and submit the 2–3 minute explanation video
-
-The problem statement lists the submission deadline as 19 December 2026, 11:59 PM IST. Keep the live app available until 27 December 2026 and follow the official screening rules in the participant portal.
 
