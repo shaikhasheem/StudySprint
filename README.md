@@ -27,7 +27,7 @@ The production files are in `dist/`. This project was developed with pnpm as wel
 - View newest-first history, search by subject, filter by subject or date, and delete with confirmation.
 - Set a weekly hours goal up to 70 hours and view rolling seven-day totals, a subject-time pie chart, the lowest-confidence subject and goal progress.
 - See date-based revision reminders and the remaining goal time.
-- Get a transparent, rule-based study suggestion and use a focus timer.
+- Get a transparent, rule-based study suggestion and use a focus timer that saves elapsed time to the selected subject on stopping, closing or completing.
 - Track the current and best study streak across consecutive local calendar days.
 - Log sessions from today or the previous six days, with a 10-hour session limit and a 24-hour daily total limit. Choose a suggested subject or type a custom topic, including combinations such as Maths · Algebra.
 - Explore fictional demo data. A new browser starts with labeled demo sessions. Manage demo data from the header or Settings. Removing demo records leaves other records intact.
@@ -73,7 +73,7 @@ The updated donut was also checked after refresh. Adding a 60-minute test sessio
 
 ## Privacy and limitations
 
-Sessions and the goal are stored in the current browser's local storage. They do not sync across devices. Clearing browser data removes saved sessions. If storage is unavailable, the app displays a warning and can still be used until the page closes. The timer runs in the open page and resets when closed. Use fictional study data for the hackathon demonstration.
+Sessions and the goal are stored in the current browser's local storage. They do not sync across devices. Clearing browser data removes saved sessions. If storage is unavailable, the app displays a warning and can still be used until the page closes. The focus timer excludes paused time, rounds partial minutes up and saves a session on stop or completion. Closing the timer dialog also saves elapsed time. Closing the browser tab before saving can lose the active timer. Use fictional study data for the hackathon demonstration.
 
 ## Tools used
 
